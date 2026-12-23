@@ -1,18 +1,18 @@
 // Signal Room: one dark server tower on a six-sided deck, ten lit bands round it for the ten things on that one
 // machine. A small drone circles at a distance with a reading beam on the tower and never lands. When the machine
 // goes, all ten bands turn red at once and a single amber ring drops round the tower: one incident, not ten alerts.
-import { kit, TINT, sm, pop } from './kit3d.js?v=20261118e';
+import { kit, TINT, sm, pop } from './kit3d.js?v=20261223a';
 
 export async function create(holder) {
   const K = await kit(holder, { az: 30, el: 17, sway: 5, fit: 1.78, lookY: 1.12, lead: 1, loop: 15, samples: 96 });
   const { T } = K;
-  const metal = (c) => K.std(c, { roughness: 0.35, metalness: 0.6 });
-  K.add(new T.CylinderGeometry(1.75, 1.85, 0.14, 6), metal(0x121a28), 0, 0.07, 0);
+  const metal = (c, x) => K.std(c, { roughness: 0.42, metalness: 0.55, ...x });
+  K.add(new T.CylinderGeometry(1.75, 1.85, 0.14, 6), metal(0x162033, { envMapIntensity: 0.5, flatShading: true }), 0, 0.07, 0);
   const glow = (c, o = 1) => new T.MeshBasicMaterial({ color: c, transparent: true, opacity: o, toneMapped: false });
   const deck = new T.Mesh(new T.TorusGeometry(1.42, 0.014, 8, 6), glow(TINT.mint, 0.55)); deck.rotation.x = Math.PI / 2; deck.rotation.z = Math.PI / 6; deck.position.y = 0.15; K.scene.add(deck);
 
   K.add(K.slab(0.98, 0.98, 2.12, 0.14), metal(0x2a3850), 0, 0.14, 0);
-  K.add(K.slab(1.06, 1.06, 0.08, 0.16), metal(0x25324a), 0, 2.26, 0);
+  K.add(K.slab(1.06, 1.06, 0.08, 0.16), metal(0x2b3a56, { envMapIntensity: 0.55 }), 0, 2.26, 0);
   const ok = new T.Color(TINT.mint), bad = new T.Color(TINT.red), amber = new T.Color(0xffb454), col = new T.Color();
   const bandGeo = K.slab(1.03, 1.03, 0.045, 0.15), bands = [];
   for (let i = 0; i < 10; i++) {

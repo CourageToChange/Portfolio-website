@@ -3,6 +3,10 @@
    Theme: deep navy + single teal accent · content-first · fast
    ============================================================ */
 
+@font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+
 :root {
   --bg: #0a1018;
   --bg-raise: #0e1622;
@@ -1459,3 +1463,27 @@ html.lab-open main *, html.lab-open .hero * { animation-play-state: paused !impo
 @media (prefers-reduced-motion: reduce) { .lab__right { scroll-behavior: auto; } }
 @media (min-width: 1280px) { .lab__close { background: var(--bg-raise); } }
 @media (max-width: 1279px) { .lab__steps { padding-bottom: 6px; } }
+
+/* ---------- Project cards: a still of the 3D model that opens when the card is clicked ---------- */
+.project__shot { position: relative; float: right; width: 300px; margin: -14px -16px 14px 34px; }
+.project__shot img { display: block; width: 100%; height: auto; }
+.project__shot span { display: none; }
+.has-lab .project__shot span {
+  display: block; width: max-content; margin: 4px auto 0; padding: 4px 11px; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .02em; color: var(--accent);
+  background: var(--accent-soft); transition: background .25s ease, color .25s ease;
+}
+.has-lab:hover .project__shot span { background: var(--accent); color: #06281f; }
+.project__details { clear: right; }
+.project--flagship .diagram { clear: right; }
+.project__links { margin-bottom: 1em; }
+@media (prefers-reduced-motion: no-preference) {
+  .project__shot img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .has-lab:hover .project__shot img { transform: translateY(-6px) scale(1.035); }
+}
+@media (max-width: 860px) {
+  .project__shot { float: none; width: min(230px, 66%); margin: -6px auto 14px; }
+}
+/* Opened with a mouse or a finger, the reading column needs no focus ring; it returns with the first key press. */
+.lab.by-pointer .lab__right:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) { .has-lab .project__shot span { display: none; } }

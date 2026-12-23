@@ -1,10 +1,11 @@
 // Retro Snake Arena, as a small lit model: one board, the player's snake in mint, bot snakes around it.
 // It runs on its own clock while its panel is open. three.js (vendor/three, MIT).
-import { cloud, gather, rings, margin, distance, slabHull } from './frame3d.js?v=20261118e';
+import { cloud, gather, rings, margin, distance } from './frame3d.js?v=20261223a';
+import { slab as block, studio, blink } from './parts3d.js?v=20261223a';
 const rad = (d) => (d * Math.PI) / 180;
 
 export async function create(holder) {
-  const T = await import('./vendor/three/three.module.min.js');
+  const T = await import('./vendor/three/three-170-trim.min.js');
   const css = (name, fb) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fb;
 
   const canvas = document.createElement('canvas');
@@ -12,44 +13,25 @@ export async function create(holder) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = T.SRGBColorSpace;
-  renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = T.NeutralToneMapping; // keeps the toy colours true; the film curve greyed them
+  renderer.toneMappingExposure = 0.88;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.type = T.PCFShadowMap;
 
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(22, 1, 0.5, 80);
-  {
-    const room = new T.Scene();
-    room.add(new T.Mesh(new T.BoxGeometry(30, 30, 30), new T.MeshBasicMaterial({ color: 0x05080c, side: T.BackSide })));
-    const panel = (w, h, col, pos) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(...col), side: T.DoubleSide })); m.position.set(...pos); m.lookAt(0, 0, 0); room.add(m); };
-    panel(16, 10, [2.6, 2.9, 3.3], [0, 12, 2]); panel(4, 12, [1.5, 2.2, 2.6], [-13, 3, -4]); panel(10, 3, [0.7, 0.85, 1.0], [9, 1, 12]);
-    const pmrem = new T.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(room, 0.04).texture;
-    pmrem.dispose();
-  }
+  scene.environment = studio(T, renderer).env;
   await new Promise((r) => setTimeout(r, 0));
-  const key = new T.DirectionalLight(0xdfeaff, 3.2);
+  const key = new T.DirectionalLight(0xfff2e2, 3.3);
   key.position.set(-3.2, 12, 3.4); key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
-  Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 34 });
-  key.shadow.radius = 6; key.shadow.blurSamples = 16; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
+  Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 34 });
+  key.shadow.radius = 4; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
   scene.add(key, key.target, new T.HemisphereLight(0x9fb6d4, 0x101822, 0.9));
 
   const mint = new T.Color(css('--accent', '#4fe3c1'));
 
-  function slab(w, d, h, r) {
-    const s = new T.Shape(), x = -w / 2, y = -d / 2;
-    s.moveTo(x + r, y);
-    s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
-    s.lineTo(x + w, y + d - r); s.absarc(x + w - r, y + d - r, r, 0, Math.PI / 2);
-    s.lineTo(x + r, y + d); s.absarc(x + r, y + d - r, r, Math.PI / 2, Math.PI);
-    s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
-    const b = Math.min(0.03, h / 3);
-    const g = new T.ExtrudeGeometry(s, { depth: h - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 4, curveSegments: 12 });
-    g.rotateX(-Math.PI / 2); g.translate(0, b, 0);
-    return slabHull(g, w, d, h, r, b);
-  }
+  const slab = (w, d, h, r) => block(T, w, d, h, r);
   const N = 14, CELL = 0.3, SIZE = N * CELL + 0.5, TOP = 0.26;
   const at = (i) => (i - (N - 1) / 2) * CELL;
 
@@ -113,9 +95,9 @@ export async function create(holder) {
     const headMat = mat.clone();
     const skull = new T.Mesh(new T.SphereGeometry(HR, 32, 24), headMat); skull.scale.set(1.04, 0.94, 1.04); skull.castShadow = true;
     face.add(skull);
-    const look = new T.Group(); look.rotation.x = -0.62; // tip the face up towards the viewer
+    const eyes = [], look = new T.Group(); look.rotation.x = -0.62; // tip the face up towards the viewer
     for (const sx of [-1, 1]) {
-      const eye = new T.Mesh(new T.SphereGeometry(0.036, 18, 14), dark); eye.position.set(sx * 0.082, 0.012, HR * 0.9); eye.scale.set(1, 1.18, 0.55);
+      const eye = new T.Mesh(new T.SphereGeometry(0.036, 18, 14), dark); eye.position.set(sx * 0.082, 0.012, HR * 0.9); eye.scale.set(1, 1.18, 0.55); eyes.push(eye);
       const glint = new T.Mesh(new T.SphereGeometry(0.012, 10, 8), white); glint.position.set(sx * 0.082 + 0.011, 0.03, HR * 0.9 + 0.017);
       const cheek = new T.Mesh(new T.SphereGeometry(0.03, 14, 10), blush); cheek.position.set(sx * 0.132, -0.04, HR * 0.72); cheek.scale.set(1, 0.7, 0.35);
       look.add(eye, glint, cheek);
@@ -125,7 +107,7 @@ export async function create(holder) {
     look.add(smile);
     face.add(look);
     scene.add(face);
-    return { ...l, legs, total, mesh, headMat, count, face, turn: null, phase: n * 3.7 };
+    return { ...l, legs, total, mesh, headMat, count, face, eyes, turn: null, phase: n * 3.7 };
   });
   const A1 = new T.Vector3(), A2 = new T.Vector3();
   function corner(s, d, out) {
@@ -157,6 +139,12 @@ export async function create(holder) {
   });
   const release = () => { if (!dragging) return; dragging = false; if (performance.now() - dragT > 90) vel = 0; vel = Math.max(-1400, Math.min(1400, vel)); };
   canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
+
+  let lean = 0, leanAim = 0; // with a mouse, the board turns a few degrees towards the pointer
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    holder.addEventListener('pointermove', (e) => { if (!dragging) leanAim = -((e.offsetX / Math.max(1, holder.clientWidth)) - 0.5) * 14; }, { passive: true });
+    holder.addEventListener('pointerleave', () => { leanAim = 0; });
+  }
 
   const ground = new T.Mesh(new T.PlaneGeometry(30, 30), new T.ShadowMaterial({ opacity: 0.28 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.18; ground.receiveShadow = true;
@@ -197,6 +185,7 @@ export async function create(holder) {
       s.turn += diff * steer;
       s.face.position.set(P.x, TOP + 0.03 + HR * 0.9 + 0.012 * Math.sin(t * 3 + n), P.z);
       s.face.rotation.y = s.turn;
+      const open = blink(t, n); s.eyes[0].scale.y = s.eyes[1].scale.y = 1.18 * open;
       s.face.rotation.z = 0.09 * Math.sin(t * 2.2 + n * 2); // a slight happy tilt
     });
     const player = snakes[0];
@@ -209,8 +198,9 @@ export async function create(holder) {
     });
     player.mesh.material.emissiveIntensity = player.headMat.emissiveIntensity = 0.16 + 0.6 * Math.max(0, 1 - (t - ate) / 0.6); // a flash down its length when it eats
     zoom += (zoomAim - zoom) * (1 - Math.exp(-ms / 700));
+    lean += (leanAim - lean) * (1 - Math.exp(-ms / 260));
     if (!dragging && vel) { spin += vel * ms / 1000; vel *= Math.exp(-ms / 1500); if (Math.abs(vel) < 2) vel = 0; }
-    const az = rad(34 + Math.sin(t / 2.6) * 7 + spin), el = rad(36 - zoom * 6);
+    const az = rad(34 + Math.sin(t / 2.6) * 7 + spin + lean), el = rad(36 - zoom * 6);
     let fit = (2.95 - zoom * 0.5) / Math.sin(Math.atan(Math.tan(rad(camera.fov / 2)) * Math.min(1, camera.aspect)));
     if (reach) { // rings round the spin axis: the same answer from every side, so spinning the board never moves the camera
       u.x = 0; u.y = Math.sin(el); u.z = Math.cos(el);

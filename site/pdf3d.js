@@ -1,6 +1,6 @@
 // LocalPhotoPDF: a bright desk seen from the side. Three photos ride a belt, one after another, into a chunky white
 // box with a red lid, and one finished document comes out of the other end and stands up. The photos never leave the desk.
-import { kit, TINT, sm, pop } from './kit3d.js?v=20261118e';
+import { kit, TINT, sm, pop } from './kit3d.js?v=20261223a';
 
 export async function create(holder) {
   const K = await kit(holder, { az: -10, el: 21, sway: 5, fit: 2.08, lookY: 0.5, lead: 2, loop: 11.6 });

@@ -1,6 +1,6 @@
 // Patchwork: a cork pinboard on a wooden easel, seen almost face on. Photos, notes and a star get pinned up one at
 // a time. A ball of yarn sits on the rug in front with its needles, the thread trailing off across the floor.
-import { kit, TINT, sm } from './kit3d.js?v=20261118e';
+import { kit, TINT, sm } from './kit3d.js?v=20261223a';
 
 export async function create(holder) {
   const K = await kit(holder, { az: 12, el: 9, sway: 6, fit: 1.72, lookY: 1.2, lead: 7, loop: 22 });

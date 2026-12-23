@@ -586,6 +586,7 @@
    Every word shown is the page's own case study, cloned at open time. Nothing new is written here. */
 (function () {
   "use strict";
+  var byPointer = false;
   var card = document.querySelector(".project--flagship");
   var details = card && card.querySelector(".project__details");
   var wide = card && card.querySelector(".dia--wide");
@@ -598,7 +599,7 @@
       if (!es[0].isIntersecting) return;
       warm.disconnect();
       // Build the panel now, while idle, so a tap on a slow phone only has to open it.
-      (window.requestIdleCallback || setTimeout)(function () { if (!dlg) build(); import("./vendor/three/three.module.min.js").then(function () { return import("./stage3d.js?v=20261118e"); }).catch(function () {}); });
+      (window.requestIdleCallback || setTimeout)(function () { if (!dlg) build(); import("./vendor/three/three-170-trim.min.js").then(function () { return import("./stage3d.js?v=20261223a"); }).catch(function () {}); });
     }, { rootMargin: "700px 0px" });
     warm.observe(card);
   }
@@ -643,7 +644,7 @@
     var names = chips.filter(function (n) { return n.indexOf("this website") === 0; }).concat(chips.filter(function (n) { return n.indexOf("this website") !== 0; }));
     var holder = scene3d.querySelector(".lab__canvas");
     scene3d.hidden = false; // it needs a size to be built at; it stays invisible until it is ready
-    import("./stage3d.js?v=20261118e").then(function (m) {
+    import("./stage3d.js?v=20261223a").then(function (m) {
       return m.create(holder, names, function (layers) {
         legend.forEach(function (el, i) { el.classList.toggle("is-active", layers.indexOf(i) > -1); });
       });
@@ -793,7 +794,7 @@
     right.scrollTop = 0; blockFocus = []; setFocus([]);
     stage.style.removeProperty("--srx"); stage.style.removeProperty("--sry");
     if (!mq.matches) document.documentElement.style.overflow = "hidden"; // the page behind a full-screen sheet must not scroll
-    dlg.showModal();
+    dlg.classList.toggle("by-pointer", byPointer); dlg.showModal();
     right.focus({ preventScroll: true });
     unpin();
     if (s3) { s3.setFocus(null); s3.reset(); }
@@ -827,7 +828,7 @@
     }, 420);
   }
 
-  card.addEventListener("click", function (e) {
+  card.addEventListener("click", function (e) { byPointer = e.detail > 0; // a click made with the keyboard reports 0
     if (e.target.closest("a")) return;
     var onSummary = e.target.closest("summary");
     if (!onSummary) {
@@ -846,11 +847,11 @@
   "use strict";
   if (typeof HTMLDialogElement === "undefined") return;
   var MODELS = [
-    { title: "Retro Snake Arena", file: "./snake3d.js?v=20261118e", tint: "#4fe3c1" },
-    { title: "Bloom", file: "./bloom3d.js?v=20261118e", tint: "#ff8fb8" },
-    { title: "Patchwork", file: "./patch3d.js?v=20261118e", tint: "#f0a868" },
-    { title: "Signal Room", file: "./signal3d.js?v=20261118e", tint: "#6fa8ff" },
-    { title: "LocalPhotoPDF", file: "./pdf3d.js?v=20261118e", tint: "#ff6b78" }
+    { title: "Retro Snake Arena", file: "./snake3d.js?v=20261223a", tint: "#4fe3c1" },
+    { title: "Bloom", file: "./bloom3d.js?v=20261223a", tint: "#ff8fb8" },
+    { title: "Patchwork", file: "./patch3d.js?v=20261223a", tint: "#f0a868" },
+    { title: "Signal Room", file: "./signal3d.js?v=20261223a", tint: "#6fa8ff" },
+    { title: "LocalPhotoPDF", file: "./pdf3d.js?v=20261223a", tint: "#ff6b78" }
   ];
   var mq = window.matchMedia("(min-width: 1280px)");
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -877,11 +878,12 @@
         if (!es[0].isIntersecting) return;
         warm.disconnect();
         // Build the panel now, while idle, so a tap on a slow phone only has to open it.
-        idle(function () { if (!dlg) build(); import("./vendor/three/three.module.min.js").then(function () { return import(model.file); }).catch(function () {}); });
+        idle(function () { if (!dlg) build(); import("./vendor/three/three-170-trim.min.js").then(function () { return import(model.file); }).catch(function () {}); });
       }, { rootMargin: "700px 0px" });
       warm.observe(card);
     }
 
+    var byPointer = false;
     var dlg, right, scene, cv, s3 = null, loading = false, closing = false, blocks = [], current = null;
 
     function fromCard() {
@@ -966,7 +968,7 @@
       if (!mq.matches) document.documentElement.style.overflow = "hidden"; // the page behind a full-screen sheet must not scroll
       scene.hidden = false;
       document.documentElement.classList.add("lab-open"); document.dispatchEvent(new Event("lab:toggle"));
-      dlg.showModal(); right.focus({ preventScroll: true });
+      dlg.classList.toggle("by-pointer", byPointer); dlg.showModal(); right.focus({ preventScroll: true });
       // A kept model just starts again. A new one is built only once the panel has finished lifting out.
       if (s3) { s3.reset(); setTimeout(function () { if (dlg.open && !closing && s3) s3.start(); }, 380); }
       else setTimeout(function () { if (dlg.open && !closing) load(); }, 740);
@@ -987,7 +989,7 @@
       }, 420);
     }
 
-    card.addEventListener("click", function (e) {
+    card.addEventListener("click", function (e) { byPointer = e.detail > 0; // a click made with the keyboard reports 0
       if (e.target.closest("a")) return;
       if (!e.target.closest("summary")) {
         if (e.target.closest(".project__case")) return;
@@ -997,3 +999,9 @@
     });
   });
 })();
+
+/* ---------- A key press brings the reading column's focus ring back ---------- */
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Tab" && e.key.indexOf("Arrow") !== 0) return;
+  document.querySelectorAll(".lab.by-pointer").forEach(function (d) { d.classList.remove("by-pointer"); });
+});

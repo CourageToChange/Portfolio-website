@@ -1,5 +1,6 @@
 // The home server as a lit model: the layers a request passes on its way to this website, played on a clock inside the walkthrough panel. three.js (vendor/three, MIT).
-import { cloud, gather, margin, distance, slabHull } from './frame3d.js?v=20261118e';
+import { cloud, gather, margin, distance, slabHull } from './frame3d.js?v=20261223a';
+import { slab as block, outline, studio } from './parts3d.js?v=20261223a';
 const root = document.documentElement;
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -21,7 +22,7 @@ const BEAT = {
 const CAPTION_AT = [[0.10, 0], [0.17, 1], [0.24, 2], [0.31, 3], [0.38, 4], [0.46, 3], [0.60, 0], [0.66, 1], [0.72, 2], [0.77, 3], [0.83, 4]];
 
 export async function create(holder, names, onLayer) {
-  const T = await import('./vendor/three/three.module.min.js');
+  const T = await import('./vendor/three/three-170-trim.min.js');
   const css = (name, fb) => getComputedStyle(root).getPropertyValue(name).trim() || fb;
   await Promise.race([document.fonts.load('500 40px "Inter"'), new Promise((r) => setTimeout(r, 1200))]).catch(() => {});
 
@@ -40,24 +41,7 @@ export async function create(holder, names, onLayer) {
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(22, 1, 0.5, 80);
 
-  // A small studio for the model to reflect: one big soft box overhead, a cool strip to one side and
-  // a low warm fill. It is only ever seen as highlights on the bevelled edges.
-  {
-    const room = new T.Scene();
-    const wall = new T.Mesh(new T.BoxGeometry(30, 30, 30), new T.MeshBasicMaterial({ color: 0x05080c, side: T.BackSide }));
-    room.add(wall);
-    const panel = (w, h, col, pos, look) => {
-      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(...col), side: T.DoubleSide }));
-      m.position.set(...pos); m.lookAt(...look); room.add(m);
-    };
-    panel(16, 10, [2.6, 2.9, 3.3], [0, 12, 2], [0, 0, 0]);
-    panel(4, 12, [1.5, 2.2, 2.6], [-13, 3, -4], [0, 0, 0]);
-    panel(10, 3, [0.7, 0.85, 1.0], [9, 1, 12], [0, 0, 0]);
-    const pmrem = new T.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(room, 0.04).texture;
-    scene.environmentIntensity = 1.0;
-    pmrem.dispose();
-  }
+  scene.environment = studio(T, renderer).env;
   await new Promise((r) => setTimeout(r, 0));
 
   const key = new T.DirectionalLight(0xdfeaff, 3.4);
@@ -75,17 +59,12 @@ export async function create(holder, names, onLayer) {
   const body = new T.Color(css('--surface', '#1c232d'));
   const dim = new T.Color(css('--text-2', '#a0a5ac'));
 
-  // A rounded slab with softened edges, lying flat with its base at y = 0.
+  // A rounded slab with softened edges, lying flat with its base at y = 0. Only the firewall has holes, so only it is extruded.
   function slab(w, d, h, r, holes = []) {
-    const s = new T.Shape();
-    const x = -w / 2, y = -d / 2;
-    s.moveTo(x + r, y);
-    s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
-    s.lineTo(x + w, y + d - r); s.absarc(x + w - r, y + d - r, r, 0, Math.PI / 2);
-    s.lineTo(x + r, y + d); s.absarc(x + r, y + d - r, r, Math.PI / 2, Math.PI);
-    s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
-    for (const [hx, hz, hr] of holes) { const p = new T.Path(); p.absarc(hx, -hz, hr, 0, Math.PI * 2, true); s.holes.push(p); }
     const b = Math.min(0.035, h / 3);
+    if (!holes.length) return block(T, w, d, h, r, b, 14);
+    const s = outline(T, w, d, r);
+    for (const [hx, hz, hr] of holes) { const p = new T.Path(); p.absarc(hx, -hz, hr, 0, Math.PI * 2, true); s.holes.push(p); }
     const g = new T.ExtrudeGeometry(s, { depth: h - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 4, curveSegments: 14 });
     g.rotateX(-Math.PI / 2);
     g.translate(0, b, 0);
