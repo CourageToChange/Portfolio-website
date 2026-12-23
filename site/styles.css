@@ -255,20 +255,11 @@ code {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 60% 50% at 70% 20%, rgba(79, 227, 193, 0.07), transparent 70%),
-    radial-gradient(ellipse 50% 45% at 15% 85%, rgba(64, 120, 230, 0.07), transparent 70%),
     linear-gradient(rgba(148, 180, 220, 0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(148, 180, 220, 0.045) 1px, transparent 1px);
-  background-size: auto, auto, 48px 48px, 48px 48px;
+  background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, black 40%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, black 40%, transparent 100%);
-}
-
-.hero__net {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
 }
 
 .hero__inner {
@@ -294,27 +285,18 @@ code {
   margin-bottom: 18px;
 }
 .status-dot {
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(79, 227, 193, 0.5);
-  animation: pulse 2.4s ease-out infinite;
-}
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(79, 227, 193, 0.45); }
-  70% { box-shadow: 0 0 0 9px rgba(79, 227, 193, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(79, 227, 193, 0); }
 }
 
 .hero__title {
   font-size: clamp(42px, 7vw, 72px);
   font-weight: 700;
   letter-spacing: -0.025em;
-  background: linear-gradient(120deg, #f2f8fd 30%, #9fe8d8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #f2f8fd;
 }
 
 .hero__subtitle {
@@ -604,8 +586,6 @@ code {
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: #062a21;
   background: var(--accent);
   border-radius: 999px;
@@ -624,9 +604,8 @@ code {
 .project__links a:hover { text-decoration: underline; }
 
 .project__oneliner {
-  color: var(--text-dim);
+  color: var(--text);
   font-size: 15.5px;
-  font-style: italic;
   max-width: 720px;
 }
 
@@ -679,8 +658,6 @@ code {
   font-size: 13px;
   font-family: var(--font-mono);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--accent);
   margin-bottom: 10px;
 }
@@ -689,7 +666,6 @@ code {
 .case-block p.quiet {
   border-left: 2px solid var(--line, rgba(255,255,255,.14));
   padding-left: 14px;
-  font-style: italic;
   opacity: .85;
 }
 .case-block ul { margin: 0; padding-left: 20px; }
@@ -782,8 +758,6 @@ code {
 .dia-host-label {
   fill: var(--accent);
   font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 .dia-flow {
   fill: none;
@@ -930,8 +904,6 @@ code {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--text-dim);
   border: 1px solid var(--line);
   /* Same family as .pill, same reason: this chip wraps to two lines in the
@@ -1059,7 +1031,7 @@ html.js .reveal.is-visible, html.js .reveal-up.is-visible {
     transform: rotateX(var(--trx, 0deg)) rotateY(var(--try, -4deg));
     transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s ease;
     will-change: transform;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 0 1px rgba(79, 227, 193, .06), 0 0 90px rgba(79, 227, 193, .07);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 0 1px rgba(79, 227, 193, .06);
   }
 
   /* Timeline: the line fills as you read down */
@@ -1117,49 +1089,6 @@ html.js .reveal.is-visible, html.js .reveal-up.is-visible {
   78% { fill: rgba(79, 227, 193, .24); stroke: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { .pk { display: none; } .terminal { transform: none; } }
-
-/* ============ Desktop side margins: a quiet living network ============ */
-.sides { display: none; }
-@media (min-width: 1360px) and (prefers-reduced-motion: no-preference) {
-  .sides {
-    display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    opacity: 0; transition: opacity .9s ease;
-  }
-  .sides.is-on { opacity: 1; }
-  .sides canvas { position: absolute; top: 0; height: 100%; width: var(--gw, 200px); }
-  .sides canvas:first-of-type {
-    left: 0;
-    -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent);
-    mask-image: linear-gradient(90deg, #000 55%, transparent);
-  }
-  .sides canvas:last-of-type {
-    right: 0;
-    -webkit-mask-image: linear-gradient(270deg, #000 55%, transparent);
-    mask-image: linear-gradient(270deg, #000 55%, transparent);
-  }
-  /* Two slow washes of colour, moved by transform only */
-  .sides__glow {
-    position: absolute; width: 520px; height: 520px; border-radius: 50%;
-    will-change: transform; animation: sideDrift 26s ease-in-out infinite alternate;
-  }
-  .sides__glow--l { left: -300px; top: 12%; background: radial-gradient(circle, rgba(79, 227, 193, .05), transparent 65%); }
-  .sides__glow--r { right: -300px; top: 48%; background: radial-gradient(circle, rgba(64, 120, 230, .06), transparent 65%); animation-delay: -13s; }
-  @keyframes sideDrift {
-    from { transform: translate3d(0, -90px, 0) scale(1); }
-    to { transform: translate3d(0, 110px, 0) scale(1.18); }
-  }
-}
-
-/* ---- Phones and tablets: the same network, kept to the sides. Two thin strips in the page's own side gaps,
-   fading out before the text starts. Nothing runs behind the reading column. ---- */
-@media (max-width: 1359px) and (prefers-reduced-motion: no-preference) {
-  .sides { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .9s ease; }
-  .sides.is-on { opacity: .7; }
-  .sides canvas { position: absolute; top: 0; width: var(--gw, 30px); height: 100vh; height: 100lvh; }
-  .sides canvas:first-of-type { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent); mask-image: linear-gradient(90deg, #000 45%, transparent); }
-  .sides canvas:last-of-type { right: 0; -webkit-mask-image: linear-gradient(270deg, #000 45%, transparent); mask-image: linear-gradient(270deg, #000 45%, transparent); }
-  .sides__glow { display: none; }
-}
 
 /* ============ Desktop content motion: cards arrive one after another, skill pills follow ============ */
 @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
@@ -1287,7 +1216,7 @@ html.js .reveal.is-visible, html.js .reveal-up.is-visible {
 .lab__canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .lab__legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 4px 2px 0; }
 .lab__legend span {
-  font: 500 11.5px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim);
+  font: 500 11.5px/1.4 var(--font-mono); color: var(--text-dim);
   opacity: .8; transition: color .35s ease, opacity .35s ease;
 }
 .lab__legend span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 8px; background: currentColor; vertical-align: 1px; }
