@@ -903,7 +903,7 @@
         s3 = api; scene.hidden = false; scene.classList.add("is-ready");
         if (small()) { kept = kept.filter(function (k) { return k !== kill; }); kept.push(kill); while (kept.length > 3) kept.shift()(); }
         s3.setTarget(current ? current.p : 0); s3.start();
-      }).catch(function () { loading = false; scene.hidden = true; });
+      }).catch(function () { loading = false; });
     }
 
     function kill() { if (!s3) return; s3.stop(); if (s3.destroy) s3.destroy(); s3 = null; scene.classList.remove("is-ready"); }
@@ -926,7 +926,10 @@
       left.appendChild(head);
       scene = document.createElement("div"); scene.className = "lab__scene"; scene.setAttribute("aria-hidden", "true");
       cv = document.createElement("div"); cv.className = "lab__canvas"; scene.appendChild(cv);
-      cv.addEventListener("stage3d:lost", function () { s3 = null; scene.hidden = true; });
+      // The card's own picture stands in until the model is ready, and again if it ever goes away.
+      var shot = card.querySelector(".project__shot img");
+      if (shot) { var still = new Image(); still.className = "lab__still"; still.alt = ""; still.src = shot.src; cv.appendChild(still); }
+      cv.addEventListener("stage3d:lost", function () { s3 = null; scene.classList.remove("is-ready"); });
       left.appendChild(scene);
       var steps = document.createElement("div"); steps.className = "lab__steps";
       right = document.createElement("div"); right.className = "lab__right"; right.tabIndex = 0;
