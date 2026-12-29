@@ -336,10 +336,11 @@
             <p>
               I got tired of paying Google and Apple to hold our photos, so I put Proxmox on a
               refurbished Dell OptiPlex and started moving things onto it. It now runs ten
-              containers: Plex, network-wide DNS filtering, private photo backup, an e-book library,
-              one holding the apps I've built, a read-only operations console, a private file share, a
-              small one for household tools, one for the clothes website further down, and one that holds nothing but the public demos,
-              deliberately kept away from everything else. I specced
+              containers. Six are Plex, network-wide DNS filtering, private photo backup, an e-book
+              library, a private file share and a read-only operations console. One holds most of the
+              apps I've built, one is for household tools and one is for the clothes website further
+              down. The last holds nothing but the public demos, deliberately kept away from everything
+              else. I specced
               the console and had an agent write it. This website is served from the same container
               as the apps.
             </p>
@@ -357,7 +358,7 @@
             </p>
           </div>
 
-          <figure class="diagram reveal" role="img" aria-label="Architecture diagram: internet traffic passes through Cloudflare's WAF and CDN, then a default-deny firewall, then a tunnel that only ever dials out, so this website needs no inbound port. Behind it, a hardened Proxmox host runs ten containers: Plex, which streams outside the house on port 32400, AdGuard Home, Immich, Kavita, one holding the apps I've built, a read-only operations console, a private file share, a small one for household tools, one for a private clothes website, and one holding only the public demos. This website is served from the same container as the apps.">
+          <figure class="diagram reveal" role="img" aria-label="Architecture diagram: internet traffic passes through Cloudflare's WAF and CDN, then a default-deny firewall, then a tunnel that only ever dials out, so this website needs no inbound port. Behind it, a hardened Proxmox host runs ten containers: Plex, which streams outside the house on port 32400, AdGuard Home, Immich, Kavita, one holding most of the apps I've built, a read-only operations console, a private file share, a small one for household tools, one for a private clothes website, and one holding only the public demos. This website is served from the same container as the apps.">
             <svg class="dia--wide" viewBox="0 0 760 348" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <!-- flow lines -->
               <path class="dia-flow" d="M118 52 H 200"/>
@@ -592,21 +593,22 @@
           <div class="project__head">
             <h3>The Open Closet</h3>
             <p class="project__oneliner">
-              A private website and Android app for the clothes at home. You photograph what you own, it
-              takes the background off, and you can put outfits together or ask what to wear.
+              A private website and Android app for the clothes at home. You photograph what you own and
+              the background comes off. Then you put outfits together, or ask what to wear.
             </p>
             <p class="project__links"><a href="https://github.com/CourageToChange/open-closet" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a></p>
           </div>
           <div class="project__summary">
             <p>
-              It checks the weather for the day you ask about and only picks things you own that are
-              clean. The photos stay on my server, and everybody has their own closet that nobody else can see. The
+              Tell it where and when, and it checks the weather and only picks things you own that are
+              clean. The photos are stored on my server. A small copy of each one goes to ChatGPT, which
+              describes the clothes and suggests outfits. Each person signs in to their own closet. The
               real one is private, but the code comes with a made-up closet you can try.
             </p>
           </div>
           <ul class="pills pills--tags">
             <li class="pill">Node.js</li><li class="pill">SQLite</li>
-            <li class="pill">Kotlin / Android</li><li class="pill">Privacy engineering</li>
+            <li class="pill">Kotlin / Android</li><li class="pill">Self-hosted</li>
           </ul>
         </article>
 
