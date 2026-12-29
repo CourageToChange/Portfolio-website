@@ -1,46 +1,61 @@
-# Noorun Nobi — Portfolio Website
+# Noorun Nobi: portfolio website
 
-My portfolio site. One page, hand-written HTML and CSS with a bit of vanilla JavaScript,
-no framework and no build step. It runs on my own server at home, reachable only through an
-outbound Cloudflare Tunnel, so there are no inbound ports on the origin.
+My portfolio site. One page, written by hand in HTML, CSS and vanilla JavaScript, with no
+framework and no build step.
 
-**Live at:** https://noor.noorfamily.uk
+**Live at <https://noor.noorfamily.uk>**
+
+![The portfolio's preview card: Noorun Nobi, security professional moving into cybersecurity and IT support](site/assets/og-image.png)
+
+It runs on my own server at home. The only way in is an outbound Cloudflare Tunnel, so the site
+needs no inbound port.
 
 ## Why no framework?
 
-Mostly because it's a CV for security work and it would be a bit embarrassing to ship it
-with forty dependencies I'd never read. The only third party the page talks to is Google
-Fonts. Everything else is mine, so there's very little to patch and very little to audit.
+Mostly because it's a CV for security work, and it would be a bit embarrassing to ship it with
+forty dependencies I'd never read.
 
-It's about 80 KB before fonts, so it renders in one round trip. It still works with
-JavaScript turned off, it honours `prefers-reduced-motion`, and the markup is semantic
-with real landmarks and a skip link.
+There is one library: a trimmed copy of three.js, for the 3D models in the project
+walkthroughs. It is served from this site and only loads when you scroll near the projects.
+
+The page asks no other company's server for anything, fonts included. So there's very little to
+patch and very little to audit.
 
 I also just wanted to write it myself.
 
-## Structure
+## How it behaves
 
-```
-site/            the deployable website (copy this folder to the web root)
-  index.html     single page — all content
-  styles.css     theme, layout, animations
-  script.js      scroll reveals, terminal animation, particle network, card tilt
-  assets/        favicon, downloadable CV
-cv/              print-source for the CV PDF
-```
+- The HTML, CSS and main script come to about 50 KB compressed. The fonts add another 67 KB.
+- It still works with JavaScript turned off.
+- It honours `prefers-reduced-motion`.
+- It has a skip link and real page landmarks for screen readers.
 
-## Local preview
+## Look at it locally
 
 ```
 python -m http.server 8731 --directory site
 ```
 
-## Regenerating the CV PDF
+Then open <http://localhost:8731>.
 
-The CV is maintained as `cv/cv.html` (print-optimised, ATS-friendly) and exported with
-headless Edge/Chrome:
+## What's in here
+
+| Path | What it is |
+|---|---|
+| `site/` | the website itself, ready to copy to a web root |
+| `site/index.html` | all of the content |
+| `site/*3d.js` | the 3D models |
+| `cv/` | the source of the CV PDF |
+| `scripts/` | small tools that measure layout, fonts and speed |
+
+<details>
+<summary>Regenerating the CV PDF</summary>
+
+The CV is kept as `cv/cv.html` and exported with headless Edge or Chrome:
 
 ```
 msedge --headless --disable-gpu --no-pdf-header-footer ^
   --print-to-pdf="site/assets/cv/Noorun-Nobi-CV.pdf" "cv/cv.html"
 ```
+
+</details>
