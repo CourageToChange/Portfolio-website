@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiments | Noorun Nobi</title>
+  <meta name="description" content="Three AI models built the same 3D horse riding game. Two ran on my own PC. Play all six games and see what each one got wrong.">
+  <meta name="author" content="Noorun Nobi">
+  <link rel="canonical" href="https://noor.noorfamily.uk/experiments/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Three AI models built the same horse game">
+  <meta property="og:description" content="Two of them ran on my own PC. Play all six games and see what each one got wrong.">
+  <meta property="og:url" content="https://noor.noorfamily.uk/experiments/">
+  <meta property="og:image" content="https://noor.noorfamily.uk/experiments/horses.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=20261223b">
+  <link rel="stylesheet" href="page.css?v=20261229">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav is-scrolled">
+    <nav class="nav__inner" aria-label="Primary">
+      <a class="nav__brand" href="../"><span class="nav__brand-mark" aria-hidden="true">&gt;_</span> noorun&nbsp;nobi</a>
+      <div class="exp__nav"><a href="../#projects">Projects</a><a href="../#contact">Contact</a></div>
+    </nav>
+  </header>
+
+  <main class="exp" id="main">
+    <div class="container">
+      <h1>Experiments</h1>
+      <p class="exp__lede">Things I try for fun, mostly on my own PC.</p>
+
+      <h2>Three AI models, one horse game</h2>
+      <p>
+        I asked three AI models to build a 3D game where you ride a horse. Two of them ran on my own PC and are
+        free. The third, Claude Opus 5.6, runs online.
+      </p>
+      <p>
+        They all got the same prompt and one try. Then I told each one what looked wrong in its own game, gave
+        them all the same sounds, and let them have a second go. Nobody fixed their code.
+      </p>
+      <figure>
+        <img src="horses.jpg" width="1920" height="800" alt="Six computer-drawn horses seen from the side, three from round 1 and three from round 2. The round 1 horses are made of plain blocks and balls. The round 2 horses are smoother.">
+        <figcaption>Top: round 1. Bottom: round 2. Left to right: Qwen 4, Muse Glimmer 1.5, Opus 5.6.</figcaption>
+      </figure>
+
+      <h3>Play them</h3>
+      <p>You need a keyboard. <code>W A S D</code> to ride, <code>Shift</code> to gallop, <code>Space</code> to jump. Round 2 has sound, and <code>N</code> turns it off.</p>
+      <ul class="exp__play">
+        <li>Qwen 4 35B, on my PC <span><a class="btn btn--ghost" href="https://horses.noorfamily.uk/qwen-4/round-1.html" aria-label="Play Qwen 4, round 1">Round 1</a><a class="btn btn--ghost" href="https://horses.noorfamily.uk/qwen-4/round-2.html" aria-label="Play Qwen 4, round 2">Round 2</a></span></li>
+        <li>Muse Glimmer 1.5 30B, on my PC <span><a class="btn btn--ghost" href="https://horses.noorfamily.uk/muse-glimmer-1.5/round-1.html" aria-label="Play Muse Glimmer 1.5, round 1">Round 1</a><a class="btn btn--ghost" href="https://horses.noorfamily.uk/muse-glimmer-1.5/round-2.html" aria-label="Play Muse Glimmer 1.5, round 2">Round 2</a></span></li>
+        <li>Claude Opus 5.6, online <span><a class="btn btn--ghost" href="https://horses.noorfamily.uk/opus-5.6/round-1.html" aria-label="Play Claude Opus 5.6, round 1">Round 1</a><a class="btn btn--ghost" href="https://horses.noorfamily.uk/opus-5.6/round-2.html" aria-label="Play Claude Opus 5.6, round 2">Round 2</a></span></li>
+      </ul>
+
+      <h3>What I found</h3>
+      <ul>
+        <li>All six games run without errors, and they all steer the right way.</li>
+        <li>Opus was a bit better than Qwen, and you notice it more in round 2.</li>
+        <li>Qwen is very good for a free model. Its second game took 17 minutes.</li>
+        <li>Muse needed over an hour for its second game. Neither free model fits on my graphics card, but Qwen only uses a small part of itself for each word and Muse uses all of it.</li>
+      </ul>
+      <div class="exp__charts">
+        <img src="time.svg" width="480" height="280" loading="lazy" alt="Minutes to finish, round 1 and round 2. Qwen 4: 13.5 and 16.9. Opus 5.6: 6.1 and 10.6. Muse Glimmer 1.5: 38.9 and 64.7.">
+        <img src="size.svg" width="480" height="280" loading="lazy" alt="Size of the finished game in kilobytes, round 1 and round 2. Qwen 4: 18.1 and 33.5. Opus 5.6: 32.6 and 78.4. Muse Glimmer 1.5: 26.0 and 48.4.">
+      </div>
+
+      <h3>The mistakes they could not see</h3>
+      <p>None of them could run their own game, so each one left something in that it had no way of noticing.</p>
+      <ul>
+        <li><strong>Muse</strong> built a whole dirt track, but its surface faces the ground, so it is invisible.</li>
+        <li><strong>Opus</strong> made a horse that cannot walk backwards when it is facing downhill.</li>
+        <li><strong>Qwen</strong> has about 3 hoof beats a second at a gallop and 9 at a trot, which is the wrong way round.</li>
+      </ul>
+
+      <h3>Before you trust it</h3>
+      <p>
+        It was one try each, so another run could end differently. Opus could also re-read and correct its file
+        before handing it in, and the other two could not. Claude wrote the test scripts and the notes for round 2,
+        and it is one of the three being compared.
+      </p>
+      <p><a href="https://github.com/CourageToChange/horse-game-benchmark" target="_blank" rel="noopener">The prompts, games, tests and numbers are on GitHub <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Noorun Nobi</p>
+      <p class="footer__links"><a href="../">Portfolio</a><a href="https://github.com/CourageToChange" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
