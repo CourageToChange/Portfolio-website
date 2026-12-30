@@ -101,14 +101,14 @@ $('#next-word').addEventListener('click', nextWord);
 /* ---------- the same ride in every game ---------- */
 const END = 24, TOP = 50, box = { w: 720, h: 300, l: 34, r: 10, t: 14, b: 26 };
 const ride = $('#ride'), chart = $('#ride-chart');
-let round = 2, now = 9, playing = 0, listen = 'qwen-4';
+let round = 2, now = 8, chosen = 8, playing = 0, listen = 'qwen-4';
 const x = (s) => box.l + (s / END) * (box.w - box.l - box.r);
 const y = (v) => box.h - box.b - (v / TOP) * (box.h - box.t - box.b);
 const rideOf = (id) => model[id].rides[round - 1];
 const speedAt = (id, s) => rideOf(id).speed[Math.min(240, Math.round(s * 10))];
 
 const lines = {}, dots = {}, cursor = svg('line', { class: 'cursor' });
-const keyRow = $('#ride-keys'), hoofRows = $('#ride-hooves');
+const keyRow = $('#ride-keys');
 for (const id of ORDER) {
   lines[id] = svg('path', { class: 'line', 'data-id': id });
   dots[id] = svg('circle', { r: 5, class: 'dot', 'data-id': id });
@@ -120,7 +120,6 @@ function drawFrame() {
   box.h = box.w < 500 ? 240 : 300;
   chart.setAttribute('viewBox', `0 0 ${box.w} ${box.h}`);
   keyRow.setAttribute('viewBox', `0 0 ${box.w} 48`);
-  hoofRows.setAttribute('viewBox', `0 0 ${box.w} 78`);
   chart.replaceChildren();
   for (const v of [0, 10, 20, 30, 40, 50]) {
     chart.append(svg('line', { x1: box.l, x2: box.w - box.r, y1: y(v), y2: y(v), class: 'grid' }));
@@ -143,10 +142,11 @@ const NOTES = {
   1: [
     'Qwen ran into a fence at 6 seconds and stopped. This test never jumps.',
     'Opus stays at 0 when S is held at the end. It is facing downhill, and there it cannot walk backwards.',
+    'Round 1 games had no hoof sounds, so this ride is silent.',
     'Muse and Opus only gallop when Shift is held, which is what I asked for. Qwen reached 29 km/h without it.',
   ],
   2: [
-    'Watch the hoof beats when Shift goes down. Muse and Opus get quicker. Qwen gets slower, while its horse goes faster.',
+    'Play it and listen when Shift goes down. Muse and Opus get quicker. Qwen gets slower, while its horse goes faster.',
     'Opus still stays at 0 when S is held. The fault survived round 2.',
     'Qwen and Muse now walk backwards at a walking pace. In round 1 they were too quick.',
   ],
@@ -157,14 +157,7 @@ function drawRide() {
     const v = rideOf(id).speed;
     lines[id].setAttribute('d', 'M' + v.map((n, i) => `${x(i / 10).toFixed(1)} ${y(n).toFixed(1)}`).join('L'));
   }
-  hoofRows.replaceChildren();
-  ORDER.forEach((id, i) => {
-    const at = 12 + i * 26;
-    hoofRows.append(svg('text', { x: 0, y: at + 4 }, SHORT[id]));
-    const h = rideOf(id).hooves;
-    if (h) hoofRows.append(svg('path', { d: h.filter((t) => t >= 0 && t <= END).map((t) => `M${x(t).toFixed(1)} ${at - 8}v16`).join(''), class: 'hoof', 'data-id': id }));
-  });
-  $('#hoof-part').hidden = round === 1;
+  $('#listen').hidden = round === 1;
   $('#ride-notes').replaceChildren(...NOTES[round].map((t) => Object.assign(document.createElement('li'), { textContent: t })));
   moveTo(now);
 }
@@ -189,7 +182,8 @@ const fromPointer = (e) => {
   moveTo((((e.clientX - b.left) / b.width) * box.w - box.l) / (box.w - box.l - box.r) * END);
 };
 ride.addEventListener('pointermove', (e) => { if (!playing) fromPointer(e); });
-ride.addEventListener('pointerdown', (e) => { stop(); fromPointer(e); });
+ride.addEventListener('pointerdown', (e) => { stop(); fromPointer(e); chosen = now; });
+ride.addEventListener('pointerleave', () => { if (!playing) moveTo(chosen); });
 ride.addEventListener('keydown', (e) => {
   const step = { ArrowRight: 0.5, ArrowUp: 0.5, ArrowLeft: -0.5, ArrowDown: -0.5, PageUp: 4, PageDown: -4 }[e.key];
   if (step) moveTo(now + step);
@@ -197,6 +191,7 @@ ride.addEventListener('keydown', (e) => {
   else if (e.key === 'End') moveTo(END);
   else return;
   stop();
+  chosen = now;
   e.preventDefault();
 });
 
@@ -226,6 +221,7 @@ function knock(when) {
 const playButton = $('#ride-play');
 function stop() {
   cancelAnimationFrame(playing);
+  if (playing) chosen = now;
   playing = 0;
   playButton.textContent = 'Play the ride';
 }
@@ -239,7 +235,7 @@ playButton.addEventListener('click', () => {
   const tick = () => {
     const s = from + Math.max(0, ctx.currentTime - t0);
     const h = rideOf(listen).hooves;
-    if (h) h.filter((t) => t > last && t <= s).forEach(() => knock(ctx.currentTime));
+    if (h && s - last < 0.25) h.filter((t) => t > last && t <= s).forEach(() => knock(ctx.currentTime));
     last = s;
     moveTo(s);
     if (s >= END) return stop();
@@ -268,6 +264,7 @@ MOVED.forEach((m, i) => {
   g.append(svg('text', { x: dx * (len + 32), y: dy * (len + 20) + 5, 'text-anchor': 'middle' }, up ? `${m} m` : '0 m'));
   compass.append(g);
 });
+compass.append(svg('text', { x: -128, y: -108, 'text-anchor': 'middle', class: 'slope' }, 'uphill'), svg('text', { x: 108, y: 100, 'text-anchor': 'middle', class: 'slope' }, 'downhill'));
 
 /* ---------- mistake 3: hoof beats ---------- */
 let queued = [], beatTimer = 0;

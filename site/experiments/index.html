@@ -34,7 +34,7 @@
         I gave three AI models the same job: build a 3D game where you ride a horse. Claude Opus 5.6 runs online.
         The other two are free and ran on my own PC.
       </p>
-      <p class="exp__lede"><strong>Opus was a bit better than Qwen, and Muse was the worst by far.</strong></p>
+      <p class="exp__lede"><strong>I played all six. Opus was a bit better than Qwen, and Muse was the worst by far.</strong> That order is my opinion, and there are <a href="#h-trust">some reasons to be careful with it</a>.</p>
 
       <section aria-labelledby="h-horses">
         <div class="exp__bar">
@@ -43,6 +43,10 @@
             <button type="button" value="1" aria-pressed="false">Round 1</button><button type="button" value="2" aria-pressed="true">Round 2</button>
           </div>
         </div>
+        <dl class="rounds">
+          <div><dt>Round 1</dt><dd>They all got the same prompt and one try.</dd></div>
+          <div><dt>Round 2</dt><dd>Each one was told what looked wrong in its own game and got the same sounds as the others. Then it had a second go. Nobody fixed their code.</dd></div>
+        </dl>
         <div class="horses">
           <article class="horse" data-id="opus-5.6">
             <img src="opus-5.6-2.webp" width="720" height="450" alt="Opus round 2: a horse with a smooth body, seen from the side" data-alt1="Opus round 1: a simple horse, seen from the side" data-alt2="Opus round 2: a horse with a smooth body, seen from the side">
@@ -64,10 +68,6 @@
           </article>
         </div>
         <p class="exp__small">You need a keyboard. <code>W A S D</code> to ride, <code>Shift</code> to gallop, <code>Space</code> to jump. Round 2 has sound, and <code>N</code> turns it off.</p>
-        <dl class="rounds">
-          <div><dt>Round 1</dt><dd>They all got the same prompt and one try.</dd></div>
-          <div><dt>Round 2</dt><dd>Each one was told what looked wrong in its own game and got the same sounds as the others. Then it had a second go. Nobody fixed their code.</dd></div>
-        </dl>
       </section>
 
       <section class="js-only" aria-labelledby="h-took">
@@ -83,11 +83,11 @@
 
       <section aria-labelledby="h-slow">
         <h2 id="h-slow">Why was Muse so slow?</h2>
-        <p>Muse is the smaller of the two free models, so you might expect it to be the quicker one. Two things explain it.</p>
+        <p>Muse is the smaller of the two free models, so you would expect it to be the quicker one. In round 2 it wrote three times slower than Qwen. The difference is how they are built.</p>
         <div class="two">
           <div class="panel">
-            <h3>Neither one fits on my graphics card</h3>
-            <p>The part that doesn't fit has to run on the processor, which is slower.</p>
+            <h3>It is not the size</h3>
+            <p>Neither one fits on my graphics card, and Qwen spills over far more. The part that doesn't fit runs on the processor, which is slower. So size should have hurt Qwen more.</p>
             <div class="fit" role="img" aria-label="Size of each model against 16 gigabytes on the card. Qwen 4 is 37 gigabytes. Muse is 19 gigabytes.">
               <p>Qwen 4 <b>37 GB</b></p><div class="fit__bar fit__bar--qwen"><i></i><i></i></div>
               <p>Muse <b>19 GB</b></p><div class="fit__bar fit__bar--muse"><i></i><i></i></div>
@@ -95,8 +95,8 @@
             </div>
           </div>
           <div class="panel">
-            <h3>Qwen only uses a bit of itself at a time</h3>
-            <p>Qwen is split into 256 small experts and picks 8 for each token. Muse has no experts, so every token goes through all of it.</p>
+            <h3>It is how much runs each time</h3>
+            <p>A token is a piece of a word. Qwen is split into 256 small experts and picks 8 for each token. Muse has no experts, so every token goes through all of it.</p>
             <div class="js-only">
               <div class="experts" id="experts" role="img" aria-label="256 small squares with 8 lit up"></div>
               <button type="button" class="btn btn--ghost" id="next-word">Next token</button>
@@ -114,6 +114,8 @@
           </div>
         </div>
         <p>A script pressed the same keys at the same moments in all six games and wrote down the speed. Move along the chart, or press play and listen to the hooves.</p>
+        <h3>What to look for</h3>
+        <ul id="ride-notes"></ul>
         <div class="panel">
           <div class="now">
             <p><b id="ride-time"></b><span id="ride-held"></span></p>
@@ -125,11 +127,8 @@
           </div>
           <div id="ride" class="ride" role="slider" tabindex="0" aria-label="Moment in the ride" aria-valuemin="0" aria-valuemax="24">
             <svg id="ride-keys" viewBox="0 0 720 48" aria-hidden="true"></svg>
+            <p class="exp__small ride__unit">Speed in km/h</p>
             <svg id="ride-chart" viewBox="0 0 720 300" aria-hidden="true"></svg>
-            <div id="hoof-part">
-              <p class="exp__small">Each mark is one hoof beat you would hear.</p>
-              <svg id="ride-hooves" viewBox="0 0 720 78" aria-hidden="true"></svg>
-            </div>
           </div>
           <div class="ride__play">
             <button type="button" class="btn btn--primary" id="ride-play">Play the ride</button>
@@ -138,8 +137,6 @@
             </div>
           </div>
         </div>
-        <h3>What to look for</h3>
-        <ul id="ride-notes"></ul>
       </section>
 
       <section aria-labelledby="h-miss">
@@ -150,23 +147,23 @@
           <div>
             <h3>Muse built a track nobody can see</h3>
             <p>There is a whole dirt track in its round 2 game. Its surface faces the ground, so from above you look straight through it.</p>
-            <p>Drag the slider to see the field with the track turned the right way.</p>
+            <p>This is the field as Muse left it. Drag the slider right to turn the track over.</p>
           </div>
           <div class="wipe">
             <img src="track-double.webp" width="700" height="390" loading="lazy" alt="The same field with the hidden dirt track showing as a big brown ring">
             <img class="wipe__top" src="track-above.webp" width="700" height="390" loading="lazy" alt="Muse's field from above, with no track in sight">
-            <input class="js-only" id="wipe" type="range" min="0" max="100" value="55" aria-label="Show the hidden track">
+            <input class="js-only" id="wipe" type="range" min="0" max="100" value="0" aria-label="Show the hidden track">
           </div>
         </div>
 
         <div class="miss">
           <div>
             <h3>Opus made a horse that cannot back up a hill</h3>
-            <p>A script stood the horse on a slope and held <code>S</code> for 2 seconds in eight directions. In the four that face downhill, it did not move at all.</p>
+            <p>A script stood the horse on a slope and held <code>S</code> for 2 seconds in eight directions. When it faced downhill, going back meant going up. It did not move at all.</p>
             <p>It is the same in both rounds.</p>
           </div>
           <div class="panel panel--compass">
-            <svg class="js-only" id="compass" viewBox="-160 -132 320 264" role="img" aria-label="How far the horse backed up in eight directions. The four facing uphill moved 2.3 to 2.9 metres. The four facing downhill moved 0 metres."></svg>
+            <svg class="js-only" id="compass" viewBox="-170 -132 340 264" role="img" aria-label="How far the horse backed up in eight directions. The four facing uphill moved 2.3 to 2.9 metres. The four facing downhill moved 0 metres."></svg>
             <p class="exp__small">Each line points the way the horse was facing. Its length is how far it backed up.</p>
             <p class="exp__small"><span class="key key--up"></span>facing uphill <span class="key key--down"></span>facing downhill, stuck</p>
           </div>
@@ -175,14 +172,14 @@
         <div class="miss">
           <div>
             <h3>Qwen's gallop sounds slower than its trot</h3>
-            <p>A real gallop should sound quicker. In Qwen's game you hear about 9 hoof beats a second at a trot and only 3 at a gallop.</p>
+            <p>A real gallop should sound quicker. In Qwen's game you hear about 5 beats a second at a trot and only 3 at a gallop.</p>
             <p>The game skips the sound of any hoof that lands while the horse is posed in the air, so about half the beats never play.</p>
           </div>
           <div class="panel js-only" id="beats">
             <p class="exp__small">Press one to hear 3 seconds of it.</p>
-            <div class="beats__row"><h4>Qwen</h4><button type="button" data-id="qwen-4" data-gait="trot">Trot</button><button type="button" data-id="qwen-4" data-gait="gallop">Gallop</button></div>
-            <div class="beats__row"><h4>Muse</h4><button type="button" data-id="muse-glimmer-1.5" data-gait="trot">Trot</button><button type="button" data-id="muse-glimmer-1.5" data-gait="gallop">Gallop</button></div>
-            <div class="beats__row"><h4>Opus</h4><button type="button" data-id="opus-5.6" data-gait="trot">Trot</button><button type="button" data-id="opus-5.6" data-gait="gallop">Gallop</button></div>
+            <div class="beats__row"><h4>Qwen</h4><button type="button" data-id="qwen-4" data-gait="trot" aria-label="Trot, Qwen">Trot</button><button type="button" data-id="qwen-4" data-gait="gallop" aria-label="Gallop, Qwen">Gallop</button></div>
+            <div class="beats__row"><h4>Muse</h4><button type="button" data-id="muse-glimmer-1.5" data-gait="trot" aria-label="Trot, Muse">Trot</button><button type="button" data-id="muse-glimmer-1.5" data-gait="gallop" aria-label="Gallop, Muse">Gallop</button></div>
+            <div class="beats__row"><h4>Opus</h4><button type="button" data-id="opus-5.6" data-gait="trot" aria-label="Trot, Opus">Trot</button><button type="button" data-id="opus-5.6" data-gait="gallop" aria-label="Gallop, Opus">Gallop</button></div>
           </div>
         </div>
       </section>
@@ -207,8 +204,8 @@
                 <tr><th scope="row">Tokens written, round 2</th><td>81,584</td><td>31,580</td><td>42,069</td></tr>
                 <tr><th scope="row">Tokens a second, round 1</th><td>not measured</td><td>31</td><td>12.7</td></tr>
                 <tr><th scope="row">Tokens a second, round 2</th><td>not measured</td><td>33</td><td>11</td></tr>
-                <tr><th scope="row">Game size in KB, round 1</th><td>32.6</td><td>18.1</td><td>26.0</td></tr>
-                <tr><th scope="row">Game size in KB, round 2</th><td>78.4</td><td>33.5</td><td>48.4</td></tr>
+                <tr><th scope="row">Game size in KB, round 1</th><td>32.6</td><td>17.6</td><td>25.3</td></tr>
+                <tr><th scope="row">Game size in KB, round 2</th><td>78.4</td><td>32.6</td><td>47.5</td></tr>
               </tbody>
             </table>
           </div>

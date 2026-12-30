@@ -29,7 +29,8 @@ html:not(.exp-js) .js-only { display: none; }
 .panel .pick { background: var(--bg); }
 .pick button { font: 500 15px var(--font-body); color: var(--text-dim); background: none; border: 0; border-radius: 8px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
 .pick button:hover { color: var(--text); }
-.pick button[aria-pressed="true"] { background: #24344a; color: #f2f8fd; }
+.pick button[aria-pressed="true"] { background: #24344a; color: #f2f8fd; box-shadow: inset 0 0 0 1.5px var(--text-dim); }
+.pick[hidden] { display: none; }
 
 /* the horses */
 .horses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; margin-bottom: 24px; }
@@ -38,7 +39,7 @@ html:not(.exp-js) .js-only { display: none; }
 .horse h3 { font-size: 18px; }
 .horse p { color: var(--text-dim); margin-bottom: 16px; }
 .horse .btn { margin-top: auto; }
-.rounds { display: grid; grid-template-columns: 1fr 2fr; gap: 12px 40px; margin: 32px 0 0; }
+.rounds { display: grid; grid-template-columns: 1fr 2fr; gap: 12px 40px; margin: 0 0 28px; }
 .rounds dt { font: 600 17px var(--font-head); }
 .rounds dd { margin: 4px 0 0; color: var(--text-dim); max-width: 60ch; }
 
@@ -91,22 +92,21 @@ html:not(.exp-js) .js-only { display: none; }
 #ride-keys rect { fill: #24344a; }
 #ride-keys text { fill: var(--text); }
 #ride-keys { margin-bottom: 8px; }
-#hoof-part { margin-top: 14px; }
-#hoof-part p { margin-bottom: 6px; }
+.ride__unit { margin-bottom: 4px; }
 .hoof { stroke: var(--c); stroke-width: 1.6; fill: none; }
 .ride__play { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
 .ride__play .btn { min-width: 150px; cursor: pointer; }
-#ride-notes { margin: 0; padding-left: 20px; }
+#ride-notes { margin: 0 0 24px; padding-left: 20px; }
 #h-ride ~ h3, .exp section > h3 { margin-top: 28px; }
 
 /* the mistakes */
 .miss { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 48px; align-items: center; margin-top: 48px; }
-.wipe { --at: 55%; position: relative; }
+.wipe { --at: 0%; position: relative; }
 .wipe img { border-radius: 12px; }
-.wipe .wipe__top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.wipe .wipe__top { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--at)); }
 html:not(.exp-js) .wipe .wipe__top { display: none; }
-.wipe::after { content: ""; position: absolute; top: 0; left: var(--at); aspect-ratio: 700 / 390; width: 0; }
-.wipe input { width: 100%; height: 44px; margin: 6px 0 0; accent-color: var(--accent); cursor: ew-resize; }
+html.exp-js .wipe::after { content: ""; position: absolute; top: 0; bottom: 50px; left: var(--at); border-left: 2px solid #f2f8fd; }
+.wipe input { display: block; width: 100%; height: 44px; margin: 6px 0 0; accent-color: var(--accent); cursor: ew-resize; }
 .panel--compass { text-align: center; }
 .panel--compass p { margin-inline: auto; }
 #compass { width: min(100%, 420px); }
@@ -114,7 +114,7 @@ html:not(.exp-js) .wipe .wipe__top { display: none; }
 #compass line { stroke: var(--opus); stroke-width: 4; stroke-linecap: round; }
 #compass circle { fill: var(--opus); }
 #compass .spoke--stuck circle { fill: none; stroke: var(--text-dim); stroke-width: 2; }
-#compass .spoke--stuck text { fill: var(--text-dim); }
+#compass .spoke--stuck text, #compass .slope { fill: var(--text-dim); }
 .key { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; }
 .key--up { background: var(--opus); }
 .key--down { border: 2px solid var(--text-dim); margin-left: 16px; }
@@ -145,4 +145,7 @@ html:not(.exp-js) .wipe .wipe__top { display: none; }
   .exp { padding-top: 104px; }
   .pick button { padding: 10px 13px; }
   .experts { grid-template-columns: repeat(16, 1fr); }
+  .beats__row { grid-template-columns: 1fr 1fr; }
+  .beats__row h4 { grid-column: 1 / -1; }
+  .beats__row .hoof { stroke-width: 1; }
 }
