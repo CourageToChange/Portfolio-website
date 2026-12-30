@@ -1,4 +1,4 @@
-import data from './data.js';
+import data from './data.js?v=20261230b';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -26,7 +26,7 @@ function choice(root, onPick) {
 choice($('#pic-round'), (r) => {
   for (const card of $$('.horse')) {
     const img = $('img', card);
-    img.src = `${card.dataset.id}-${r}.webp`;
+    img.src = `${card.dataset.id}-${r}.webp?v=20261230b`;
     img.alt = img.dataset[`alt${r}`];
     const link = $('a', card);
     link.href = `https://horses.noorfamily.uk/${card.dataset.id}/round-${r}.html`;
