@@ -39,7 +39,7 @@ choice($('#pic-round'), (r) => {
 const MEASURES = {
   minutes: {
     show: (v) => `${v} min`,
-    say: 'Muse needed more than an hour for round 2. Opus runs on much bigger computers online, so it was always going to be quick.',
+    say: 'Muse needed more than an hour for round 2. Opus runs online on much bigger computers, so its time is not a fair race with the other two.',
   },
   tokens: {
     show: (v) => v.toLocaleString('en-GB'),
@@ -47,7 +47,7 @@ const MEASURES = {
   },
   speed: {
     show: (v) => `${v} a second`,
-    say: 'This is why Muse took so long. It did not write much more than Qwen. It wrote it two to three times slower.',
+    say: 'This is most of why Muse took so long. It wrote up to a third more than Qwen, but two to three times slower.',
   },
   kb: {
     show: (v) => `${v} KB`,
@@ -143,7 +143,7 @@ const NOTES = {
     'Qwen ran into a fence at 6 seconds and stopped. This test never jumps.',
     'Opus stays at 0 when S is held at the end. It is facing downhill, and there it cannot walk backwards.',
     'Round 1 games had no hoof sounds, so this ride is silent.',
-    'Muse and Opus only gallop when Shift is held, which is what I asked for. Qwen reached 29 km/h without it.',
+    'Muse and Opus wait for Shift before they gallop, which is what I asked for. Qwen was galloping at 29 km/h without it.',
   ],
   2: [
     'Play it and listen when Shift goes down. Muse and Opus get quicker. Qwen gets slower, while its horse goes faster.',
