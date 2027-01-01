@@ -175,7 +175,7 @@
           </p>
           <div class="hero__actions reveal-up" style="--d:3">
             <a class="btn btn--primary" href="#contact">Get in touch</a>
-            <a class="btn btn--ghost" href="assets/cv/Noorun-Nobi-CV.pdf?v=20261230b" download>Download CV</a>
+            <a class="btn btn--ghost" href="assets/cv/Noorun-Nobi-CV.pdf?v=20270101" download>Download CV</a>
           </div>
           <p class="hero__hosted reveal-up" style="--d:4">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -327,7 +327,7 @@
             <span class="project__badge">Flagship</span>
             <h3>Self-Hosted Home Server &amp; Security Lab</h3>
             <p class="project__oneliner">
-              A Linux server in my house running ten containers, locked down with key-only
+              A Linux server in my house running eleven containers, locked down with key-only
               SSH, a default-deny firewall, fail2ban, 2FA, TLS and backups across more than one
               drive. My family and friends use it every day.
             </p>
@@ -335,11 +335,11 @@
           <div class="project__summary">
             <p>
               I got tired of paying Google and Apple to hold our photos, so I put Proxmox on a
-              refurbished Dell OptiPlex and started moving things onto it. It now runs ten
+              refurbished Dell OptiPlex and started moving things onto it. It now runs eleven
               containers. Six are Plex, network-wide DNS filtering, private photo backup, an e-book
               library, a private file share and a read-only operations console. One holds most of the
-              apps I've built, one is for household tools and one is for a private clothes
-              website. The last holds nothing but the public demos, deliberately kept away from everything
+              apps I've built, one is for household tools, one is for a private clothes
+              website and one is for a small private app. The last holds nothing but the public demos, deliberately kept away from everything
               else. I specced
               the console and had an agent write it. This website is served from the same container
               as the apps.
@@ -358,7 +358,7 @@
             </p>
           </div>
 
-          <figure class="diagram reveal" role="img" aria-label="Architecture diagram: internet traffic passes through Cloudflare's WAF and CDN, then a default-deny firewall, then a tunnel that only ever dials out, so this website needs no inbound port. Behind it, a hardened Proxmox host runs ten containers: Plex, which streams outside the house on port 32400, AdGuard Home, Immich, Kavita, one holding most of the apps I've built, a read-only operations console, a private file share, a small one for household tools, one for a private clothes website, and one holding only the public demos. This website is served from the same container as the apps.">
+          <figure class="diagram reveal" role="img" aria-label="Architecture diagram: internet traffic passes through Cloudflare's WAF and CDN, then a default-deny firewall, then a tunnel that only ever dials out, so this website needs no inbound port. Behind it, a hardened Proxmox host runs eleven containers: Plex, which streams outside the house on port 32400, AdGuard Home, Immich, Kavita, one holding most of the apps I've built, a read-only operations console, a private file share, a small one for household tools, one for a private clothes website, one for a small private app, and one holding only the public demos. This website is served from the same container as the apps.">
             <svg class="dia--wide" viewBox="0 0 760 348" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <!-- flow lines -->
               <path class="dia-flow" d="M118 52 H 200"/>
@@ -404,6 +404,7 @@
               <g class="dia-chip"><rect x="440" y="232" width="120" height="36" rx="8"/><text x="500" y="254" text-anchor="middle">home tools</text></g>
               <g class="dia-chip"><rect x="572" y="232" width="124" height="36" rx="8"/><text x="634" y="254" text-anchor="middle">clothes site</text></g>
               <g class="dia-chip dia-chip--accent"><rect x="40" y="278" width="148" height="36" rx="8"/><text x="114" y="300" text-anchor="middle">this website ✓</text></g>
+              <g class="dia-chip"><rect x="572" y="278" width="124" height="36" rx="8"/><text x="634" y="300" text-anchor="middle">private app</text></g>
               <text x="208" y="300" class="dia-sub">← you are being served from here, through every layer above</text>
             </svg>
 
@@ -455,7 +456,8 @@
               <g class="dia-chip"><rect x="168" y="442" width="132" height="34" rx="8"/><text x="234" y="464" text-anchor="middle">public demos</text></g>
               <g class="dia-chip"><rect x="20" y="484" width="132" height="34" rx="8"/><text x="86" y="506" text-anchor="middle">file share</text></g>
               <g class="dia-chip"><rect x="168" y="484" width="132" height="34" rx="8"/><text x="234" y="506" text-anchor="middle">home tools</text></g>
-              <g class="dia-chip"><rect x="20" y="526" width="280" height="34" rx="8"/><text x="160" y="548" text-anchor="middle">clothes site</text></g>
+              <g class="dia-chip"><rect x="20" y="526" width="132" height="34" rx="8"/><text x="86" y="548" text-anchor="middle">clothes site</text></g>
+              <g class="dia-chip"><rect x="168" y="526" width="132" height="34" rx="8"/><text x="234" y="548" text-anchor="middle">private app</text></g>
               <g class="dia-chip dia-chip--accent"><rect x="20" y="568" width="280" height="34" rx="8"/><text x="160" y="590" text-anchor="middle">this website ✓</text></g>
               <text x="20" y="616" class="dia-sub">↑ you are being served from here,</text>
               <text x="20" y="631" class="dia-sub">through every layer above</text>
@@ -476,7 +478,7 @@
                 <h4>What I built</h4>
                 <ul>
                   <li><strong>Platform:</strong> Proxmox VE (enterprise type-1 hypervisor) on a Dell OptiPlex: Intel i5-9500, 16&nbsp;GB RAM, multi-disk storage.</li>
-                  <li><strong>Architecture:</strong> 10 unprivileged LXC containers plus the hardened host. Most services get one each; most of my own apps and this website share one, and the public demos have one to themselves.</li>
+                  <li><strong>Architecture:</strong> 11 unprivileged LXC containers plus the hardened host. Most services get one each; most of my own apps and this website share one, and the public demos have one to themselves.</li>
                   <li><strong>Services:</strong> Plex (hardware-transcoded media streaming), AdGuard Home (network-wide DNS filtering of ads/trackers/malware), Immich (private photo backup, reachable only on the home network), Kavita (e-book library), and Signal Room (a read-only operations console that watches the rest, which has its own case study further down this page), plus the apps I've built and host myself.</li>
                 </ul>
               </div>
@@ -694,24 +696,23 @@
             <h3>Patchwork — Mood-Board PWA, Built by Directing an AI Engineering Team</h3>
             <p class="project__oneliner">
               My wife wanted somewhere calm to keep her knitting and clothes-making ideas. I built
-              it by running a team of AI coding agents: writing the specs, splitting the work
-              between them, and reviewing every change myself before it went live.
+              it by running a team of AI coding agents. They wrote and checked the code. I decided
+              what it should do and when it was ready.
             </p>
             <p class="project__links"><a href="https://patchwork-demo.noorfamily.uk/" target="_blank" rel="noopener">Try the demo <span aria-hidden="true">↗</span></a> · <a href="https://github.com/CourageToChange/patchwork" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a></p>
           </div>
           <div class="project__summary">
             <p>
               The idea was my wife's, and she still directs it: what it looks like, how it should
-              feel, what's allowed in. I engineered it. The part I find interesting is how: I ran
-              the build like a small engineering team, except the engineers were AI agents. I wrote
-              the specs and the acceptance criteria, gave each agent a bounded lane, made them
-              review each other's code, then reviewed and tested every change myself in a real
-              browser before it shipped.
+              feel, what's allowed in. I ran the build. The part I find interesting is how: it
+              worked like a small engineering team, except the engineers were AI agents. I
+              decided what it should do and what was good enough to ship. One agent planned the
+              work and reviewed the code, others built it, and it was tested in a real browser
+              before each release.
             </p>
             <p>
               Most of the code came from the agents. What I'd actually claim is the judgement
-              around it: deciding what was correct, what was safe, and what was good enough to
-              ship.
+              around it: what to build, what to leave out, and when to say no.
             </p>
           </div>
           <details class="project__details">
@@ -720,10 +721,10 @@
               <div class="case-block">
                 <h4>The orchestration discipline</h4>
                 <ul>
-                  <li><strong>Specs before code.</strong> Every feature got written down with acceptance criteria before an agent touched it. Vague instructions were far and away the biggest cause of wasted work, so I stopped allowing them.</li>
-                  <li><strong>One agent's code reviewed by a different agent, then by me.</strong> I threw out reviews when the reasoning didn't hold up, including overruling an agent that insisted on blocking a change. I tested it myself and it was fine.</li>
-                  <li><strong>A passing build was never enough.</strong> Every change got exercised in a real browser against a production build before it shipped. That caught things the type checker and the unit tests were happy with, including a race condition that would have quietly broken a feature forever.</li>
-                  <li><strong>I kept the parts that carry risk.</strong> Privacy, security, deployment and the final call on whether something was good never went to an agent.</li>
+                  <li><strong>Specs before code.</strong> Features got written down with acceptance criteria before the building started. Vague instructions were the biggest cause of wasted work.</li>
+                  <li><strong>One agent's code reviewed by a different agent.</strong> Reviews got thrown out when the reasoning didn't hold up. One agent insisted on blocking a change, so it was tested in a browser, and it was fine.</li>
+                  <li><strong>A passing build was never enough.</strong> Each release was tested in a real browser against a production build. That caught things the type checker and the unit tests were happy with, including a race condition that would have quietly broken a feature forever.</li>
+                  <li><strong>The final call was mine.</strong> An agent did the security checks and the deploys. I decided what went live and when.</li>
                 </ul>
               </div>
               <div class="case-block">
